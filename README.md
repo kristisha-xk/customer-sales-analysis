@@ -1,50 +1,70 @@
 # Customer Sales & Retention Analysis (AdventureWorks)
+
+[Русская версия](./README_RU.md)
+
 ## Project Overview
-This educational project aims to demonstrate the integration of **SQL** and **Power BI** in a real-world business analytics workflow.
-The primary goal was to analyze customer purchasing behavior, sales dynamics, and retention patterns for a bicycle retailer to provide actionable growth strategies.
+
+An educational retail analytics project using the AdventureWorks data warehouse to explore sales performance, customer purchasing behavior, retention and assortment structure.
+
+## Executive Summary
+
+- The original analysis identifies weak repeat purchasing despite growth in orders and revenue.
+- More than half of the customer base was assigned to the "Lost Customers" RFM segment in the original analysis. This is a rule-based classification, not a measured churn rate.
+- ABC-XYZ analysis identifies products with different revenue contributions and order-frequency variability.
+
 ## Tech Stack & Skills
-- **SQL (MS SQL Server):** Data Extraction, Data Cleaning, CTEs, Joins, Window Functions, Pivot Tables.
-- **Power BI:** Data Visualization, DAX, Interactive Dashboarding.
-- **Python (VS Code, pandas):** SQLAlchemy, Aggregation, Pivot Table, Visualisation with matplotlib and seaborn.
+
+- **SQL (MS SQL Server):** joins, CTEs, window functions, conditional aggregation, PIVOT.
+- **Python:** pandas, NumPy, SQLAlchemy, matplotlib, seaborn.
+- **Power BI:** DAX, interactive dashboards, retention reporting.
+
+## Dataset
+
+Microsoft AdventureWorks sample data warehouse. The SQL scripts reference `AdventureWorksDW2025`.
+
+[Microsoft sample databases](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
+
 ## Project Workflow
-### 1. Data Transformation (SQL)
-I used the 'AdventureWorksDW2025' database to prepare the analytical datasets. Key technical implementations include:
-- **CTEs & Joins:** Heavily utilized to structure complex queries, especially for **RFM** and **Cohort Analysis**.
-- **CASE WHEN:** Applied for rule-based customer segmentation (categorizing users by purchase frequency and value).
-- **PIVOT:** Used to transform data into a matrix format for the Cohort Analysis table.
-- **Window Functions:** Implemented `SUM() OVER()` to calculate the revenue contribution of the **Top 10 products**.
-- **Data Cleaning:** Handled date formatting and filtered out irrelevant records for a clean analysis.
-- 🔗 **[View SQL Script](./SQL)**
-### 2. Visualization & DAX (Power BI)
-Built an interactive dashboard to translate raw data into business insights:
-- **DAX Measures:** Developed custom calculations, specifically for tracking the **Retention Rate %** over time.
-- **Data Storytelling:** Designed visual layouts to highlight key performance indicators (KPIs) like Revenue Growth and Customer Loss.
-- 🔗 **[Download Power BI Dashboard (.pbix)](./Dashboard/BI_dashboards.pbix)**
-### 3. Advanced Analytics (Python)
-Extended the project with Python to automate and deepen the analysis:
-- **ABC-XYZ Matrix:** Performed multi-dimensional inventory classification (Revenue vs. Demand Stability).
-- **Refactored Cohort Analysis:** Implemented the logic in Pandas for better scalability and execution speed.
-- **Direct DB Connection:** Integrated `SQLAlchemy` for a seamless SQL-to-Python pipeline.
-- 🔗 **[View Python Module & Findings](./Python_Analysis)**
----
-## Business Analysis & Insights
-The analysis focused on a critical issue: **low customer retention** despite a significant increase in total orders.
-### Key Findings:
-- **The "Growth Trap":** While orders and revenue are growing, the focus is heavily shifted toward new customer acquisition rather than retention.
-- **High Churn:** Over **50% of the customer base** falls into the "Lost Customers" category.
-- **Low Retention:** Cohort analysis reveals that long-term customer loyalty remains extremely low across almost all periods.
-### Recommendations:
-- **Loyalty Programs:** Implement reward systems to incentivize repeat purchases.
-- **Personalization:** Use RFM segments for targeted email marketing.
-- **Focus on "Big Spenders":** Prioritize high-value segments to increase Customer Lifetime Value (CLV).
-- **Cross-Sell Strategies:** Introduce related products (accessories, maintenance) to boost revenue per customer.
----
-## Final Report
-A comprehensive PDF report with detailed findings and business recommendations:
-- 🔗 **[Read Full Analysis (PDF)](./Report/Business_Analysis_Report.pdf)**
+
+### 1. Sales & Customer Analysis
+
+Calculate revenue, order counts and average order value; explore customer, geography, product and time dimensions; segment customers using RFM rules.
+
+[SQL scripts](./SQL)
+
+### 2. Cohort Analysis
+
+Group customers by first observed purchase month and calculate monthly repeat-purchase rates using SQL and pandas.
+
+### 3. ABC-XYZ Analysis
+
+Classify products by cumulative revenue contribution (ABC) and relative variability of monthly order counts (XYZ).
+
+[Python analysis and findings](./Python_Analysis)
 
 ## Dashboard Preview
-<p align="center">
-  <img src="./Images/BI_Overview_Dashboard.png" alt="Sales Dashboard 1" width="48%" />
-  <img src="./Images/BI_Cohort_Dashboard.png" alt="Sales Dashboard 2" width="48%" />
-</p>
+
+![Sales overview](./Images/BI_Overview_Dashboard.png)
+
+![Cohort dashboard](./Images/BI_Cohort_Dashboard.png)
+
+[Download Power BI report](./Dashboard/BI_dashboards.pbix)
+
+## Business Recommendations
+
+- Test targeted loyalty offers for customers with low repeat-purchase frequency.
+- Use customer segments to prioritize personalized campaigns.
+- Evaluate cross-selling opportunities and category-level assortment strategies.
+- Incorporate inventory costs, service levels and demand forecasts before changing procurement policies.
+
+## Final Report
+
+[Business analysis report (PDF)](./Report/Business_Analysis_Report.pdf)
+
+## Reproducing the Analysis
+
+Restore the AdventureWorks sample warehouse to MS SQL Server, configure the local database connection in the notebooks and Power BI, and install pandas, NumPy, SQLAlchemy, pyodbc, matplotlib and seaborn.
+
+## Limitations
+
+The analysis uses a sample database. RFM segments are based on selected thresholds. SQL and Python currently use different date fields for parts of the analysis (OrderDate and DueDate), so their cohort outputs are not directly comparable without harmonization. XYZ groups measure relative order-count variability, not inventory demand in units. The recommendations are hypotheses rather than validated operational outcomes.
