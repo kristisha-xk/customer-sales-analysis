@@ -44,4 +44,7 @@ A comprehensive PDF report with detailed findings and business recommendations:
 - 🔗 **[Read Full Analysis (PDF)](./Report/Business_Analysis_Report.pdf)**
 
 ## Dashboard Preview
-![Dashboard Screenshots](./Images)
+<p align="center">
+  <img src="./Images/BI_Overview_Dashboard.png" alt="Sales Dashboard 1" width="48%" />
+  <img src="./Images/BI_Cohort_Dashboard.png" alt="Sales Dashboard 2" width="48%" />
+</p>
